@@ -1,10 +1,8 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-// Fade in from bottom (for cards, sections)
 export function FadeUp({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
@@ -19,7 +17,6 @@ export function FadeUp({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-// Fade in from left (for text blocks)
 export function FadeLeft({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
@@ -34,7 +31,6 @@ export function FadeLeft({ children, delay = 0, className = "" }: { children: Re
   );
 }
 
-// Fade in from right (for images, side content)
 export function FadeRight({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
@@ -49,7 +45,6 @@ export function FadeRight({ children, delay = 0, className = "" }: { children: R
   );
 }
 
-// Scale in (for hero badges, icons)
 export function ScaleIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
@@ -64,14 +59,9 @@ export function ScaleIn({ children, delay = 0, className = "" }: { children: Rea
   );
 }
 
-// Staggered children (for lists, grids)
 const staggerContainer: Variants = {
   hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
+  visible: { transition: { staggerChildren: 0.1 } },
 };
 
 const staggerItem: Variants = {
@@ -101,7 +91,6 @@ export function StaggerItem({ children, className = "" }: { children: ReactNode;
   );
 }
 
-// Hover lift effect (for cards)
 export function HoverLift({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <motion.div
@@ -114,26 +103,6 @@ export function HoverLift({ children, className = "" }: { children: ReactNode; c
   );
 }
 
-// Animated underline (for nav links)
-export function AnimatedLink({ children, href, className = "" }: { children: ReactNode; href: string; className?: string }) {
-  return (
-    <motion.a
-      href={href}
-      className={`relative inline-block ${className}`}
-      whileHover={{ color: "#0A2E5C" }}
-    >
-      {children}
-      <motion.span
-        className="absolute left-0 bottom-0 h-0.5 bg-primary"
-        initial={{ width: 0 }}
-        whileHover={{ width: "100%" }}
-        transition={{ duration: 0.3 }}
-      />
-    </motion.a>
-  );
-}
-
-// Page transition wrapper
 export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <motion.div
@@ -147,7 +116,6 @@ export function PageTransition({ children }: { children: ReactNode }) {
   );
 }
 
-// Floating animation (for decorative elements)
 export function Float({ children, className = "" }: { children?: ReactNode; className?: string }) {
   return (
     <motion.div
@@ -159,9 +127,6 @@ export function Float({ children, className = "" }: { children?: ReactNode; clas
     </motion.div>
   );
 }
-
-// Counter animation (for stats)
-import { useEffect, useState } from "react";
 
 export function AnimatedCounter({ value, duration = 2 }: { value: number; duration?: number }) {
   const [count, setCount] = useState(0);
