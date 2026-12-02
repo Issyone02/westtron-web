@@ -147,7 +147,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
 }
 
 // Floating animation (for decorative elements)
-export function Float({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Float({ children, className = "" }: { children?: ReactNode; className?: string }) {
   return (
     <motion.div
       animate={{ y: [0, -10, 0] }}
