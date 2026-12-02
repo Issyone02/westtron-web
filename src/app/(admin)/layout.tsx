@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, FileText, Settings, LogOut } from "lucide-react";
+import { LayoutDashboard, FileText, Settings, LogOut, Image as ImageIcon } from "lucide-react";
 
 export default async function AdminLayout({
   children,
@@ -64,8 +64,8 @@ export default async function AdminLayout({
             <FileText size={24} />
             <span className="text-xs">Projects</span>
          </Link>
-         <Link href="/dashboard/gallery" className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 text-gray-700">
-            <Image size={24} /> Gallery
+            <Link href="/dashboard/gallery" className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 text-gray-700">
+            <ImageIcon size={20} /> Gallery
          </Link>
          <Link href="/dashboard/services" className="flex flex-col items-center p-2 text-gray-500">
             <Settings size={24} />

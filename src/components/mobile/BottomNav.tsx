@@ -3,13 +3,13 @@
 import { Image } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Wrench, FolderOpen, Phone } from "lucide-react";
+import { Home, Wrench, FolderOpen, Phone, Image as ImageIcon } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/services", label: "Services", icon: Wrench },
   { href: "/projects", label: "Projects", icon: FolderOpen },
-  { href: "/gallery", label: "Gallery", icon: Image },
+  { href: "/gallery", label: "Gallery", icon: ImageIcon },
   { href: "/contact", label: "Contact", icon: Phone },
 ];
 
