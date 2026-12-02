@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 import { Loader2 } from "lucide-react";
 
 export default function LoginPage() {
@@ -17,17 +17,22 @@ export default function LoginPage() {
     setLoading(true);
     setError("");
 
-    try {
-      await authClient.signIn.email({
-        email,
-        password,
-        callbackURL: "/dashboard",
-      });
-      // If successful, better-auth redirects automatically via callbackURL
-    } catch (err: any) {
-      setError(err.message || "Login failed. Please check credentials.");
-      setLoading(false);
+    const { error: signInError } = await authClient.signIn.email({
+      email,
+      password,
+      callbackURL: "/dashboard",
+    });
+
+    setLoading(false);
+
+    if (signInError) {
+      // Better Auth returns the error here instead of throwing
+      setError(signInError.message || "Login failed");
+      return;
     }
+
+    router.push("/dashboard");
+    router.refresh();
   };
 
   return (
@@ -44,8 +49,7 @@ export default function LoginPage() {
             <input
               type="email"
               required
-              className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
-              placeholder="admin@westtron-engineering.com.ng"
+              className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -55,25 +59,24 @@ export default function LoginPage() {
             <input
               type="password"
               required
-              className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
-              placeholder="••••••••"
+              className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary outline-none"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
 
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p className="text-red-600 text-sm bg-red-50 p-2 rounded">{error}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-blue-800 transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-blue-800 flex items-center justify-center gap-2"
           >
             {loading ? <Loader2 className="animate-spin" size={20} /> : "Sign In"}
           </button>
         </form>
-        
-        <p className="text-xs text-center text-gray-400 mt-6">
+
+        <p className="text-center text-xs text-gray-400 mt-4">
           Default Admin: admin@westtron-engineering.com.ng
         </p>
       </div>
