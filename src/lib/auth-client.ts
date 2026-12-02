@@ -3,9 +3,11 @@
 import { createAuthClient } from "better-auth/react";
 
 export const authClient = createAuthClient({
-  // Prefer the configured URL, but fall back to the REAL origin at runtime.
-  // This prevents a placeholder env var from producing a dead hostname.
+  // On the browser, always use the page's own origin so a preview page
+  // talks to the preview API and production talks to production.
+  // No cross-origin call, no CORS preflight.
   baseURL:
-    process.env.NEXT_PUBLIC_APP_URL ||
-    (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000"),
+    typeof window !== "undefined"
+      ? window.location.origin
+      : process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
 });
