@@ -21,6 +21,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
               { name: "About Us", href: "/about" },
               { name: "Services", href: "/services" },
               { name: "Projects", href: "/projects" },
+              { name: "Gallery", href: "/gallery" },
               { name: "HSE & Quality", href: "/hse" },
               { name: "Contact", href: "/contact" },
             ].map((item) => (
