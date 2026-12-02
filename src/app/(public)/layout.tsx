@@ -1,56 +1,61 @@
 import { BottomNav } from "@/components/mobile/BottomNav";
 import Link from "next/link";
-import { Phone, Mail, Menu } from "lucide-react";
+import { Phone, Mail } from "lucide-react";
+import { motion } from "framer-motion";
+import { PageTransition, HoverLift } from "@/components/animations";
 
-export default function PublicLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Header */}
       <header className="sticky top-0 z-40 bg-white border-b shadow-sm">
         <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-          {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold">
+            <motion.div
+              whileHover={{ rotate: 360 }}
+              transition={{ duration: 0.6 }}
+              className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold"
+            >
               W
-            </div>
-            <span className="font-heading font-bold text-lg text-primary hidden sm:block">
-              WESTTRON
-            </span>
+            </motion.div>
+            <span className="font-heading font-bold text-lg text-primary hidden sm:block">WESTTRON</span>
           </Link>
 
-          {/* Desktop Navigation (Hidden on Mobile) */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Home</Link>
-            <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">About Us</Link>
-            <Link href="/services" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Services</Link>
-            <Link href="/projects" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Projects</Link>
-            <Link href="/hse" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">HSE & Quality</Link>
-            <Link href="/contact" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Contact</Link>
+            {[
+              { name: "Home", href: "/" },
+              { name: "About Us", href: "/about" },
+              { name: "Services", href: "/services" },
+              { name: "Projects", href: "/projects" },
+              { name: "HSE & Quality", href: "/hse" },
+              { name: "Contact", href: "/contact" },
+            ].map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="text-sm font-medium text-gray-600 hover:text-primary transition-colors relative group"
+              >
+                {item.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+              </Link>
+            ))}
           </nav>
-          
-          {/* Right Side Actions */}
+
           <div className="flex items-center gap-4">
             <a href="tel:+2348072281298" className="hidden md:flex items-center gap-1 text-sm text-gray-600 hover:text-primary">
               <Phone size={16} />
               <span>+234 807 228 1298</span>
             </a>
-            <Link 
-              href="/contact" 
-              className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition-colors"
-            >
-              Get Quote
-            </Link>
+            <HoverLift>
+              <Link href="/contact" className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition-colors">
+                Get Quote
+              </Link>
+            </HoverLift>
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 pb-20 md:pb-0">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
 
       {/* Footer */}
@@ -82,7 +87,6 @@ export default function PublicLayout({
         </div>
       </footer>
 
-      {/* Mobile Bottom Nav (Hidden on Desktop) */}
       <BottomNav />
     </div>
   );
