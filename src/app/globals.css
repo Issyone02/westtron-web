@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* 
+  TAILWIND V4 CONFIGURATION
+  In v4, we define theme variables inside @theme. 
+  To make them available as utilities (e.g., bg-primary), 
+  we use the --color-* namespace.
+*/
+@theme {
+  /* Brand Colors - These automatically generate bg-primary, text-primary, etc. */
+  --color-primary: #0a2e5c; /* Engineering Blue */
+  --color-accent: #d32f2f; /* Safety Red */
+  --color-success: #16a34a; /* Permit Green */
+  --color-neutral-dark: #1e293b; /* Text */
+  --color-neutral-light: #f8fafc; /* Background */
+
+  /* Fonts */
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+}
+
+/* 
+  BASE STYLES 
+  Use @layer base to ensure these don't override utilities
+*/
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-neutral-light);
+    color: var(--color-neutral-dark);
+    font-family: var(--font-sans);
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* 
+  CUSTOM UTILITIES 
+  Use @layer utilities for custom helper classes
+*/
+@layer utilities {
+  .safe-area-pb {
+    padding-bottom: max(env(safe-area-inset-bottom), 16px);
+  }
+
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Ensure container works if not auto-detected */
+  .container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      max-width: 768px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      max-width: 1024px;
+    }
+  }
+}
