@@ -17,17 +17,28 @@ export default function LoginPage() {
     setLoading(true);
     setError("");
 
-    const { error: signInError } = await authClient.signIn.email({
+    const result = await authClient.signIn.email({
       email,
       password,
       callbackURL: "/dashboard",
     });
 
+    // Loud, so it can never be hidden again
+    console.log("SIGNIN RESULT:", JSON.stringify(result, null, 2));
+
     setLoading(false);
 
-    if (signInError) {
-      // Better Auth returns the error here instead of throwing
-      setError(signInError.message || "Login failed");
+    if (result?.error) {
+      setError(result.error.message || `Login failed (${result.error.code || "unknown"})`);
+      return;
+    }
+
+    // Verify the session actually persisted before navigating (catches cookie issues)
+    const check = await authClient.getSession();
+    console.log("SESSION CHECK:", JSON.stringify(check, null, 2));
+
+    if (!check?.data?.session) {
+      setError("Login succeeded but session cookie was not saved. This is a cookie/domain issue.");
       return;
     }
 
