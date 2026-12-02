@@ -13,7 +13,6 @@ export const auth = betterAuth({
   },
   advanced: {
     cookiePrefix: "westtron",
-    // On https (Vercel) cookies must be secure + same-site lax
     defaultCookieAttributes: {
       secure: true,
       sameSite: "lax",
@@ -21,13 +20,9 @@ export const auth = betterAuth({
   },
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
-  // Trust the production domain AND every *.vercel.app preview domain.
   trustedOrigins: [
     "https://westtron-web.vercel.app",
     "https://westtron-engineering.com.ng",
-    (request) => {
-      const origin = request.headers.get("origin") || "";
-      return origin.endsWith(".vercel.app");
-    },
+    "http://localhost:3000"
   ],
 });
