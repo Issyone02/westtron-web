@@ -9,3 +9,5 @@ node_modules
 .agents
 .claude
 .windsurf
+.vercel
+.env*
