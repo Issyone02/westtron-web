@@ -274,11 +274,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$app$2f28$admin$292f$d
 ;
 ;
 function ImageUploadForm({ projectId }) {
-    const [state, formAction, pending] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useActionState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$app$2f28$admin$292f$dashboard$2f$projects$2f$data$3a$50f40a__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$text$2f$javascript$3e$__["uploadProjectImage"], {
-        error: "",
-        success: false
-    });
-    console.log("🔍 Form state:", state);
+    const [state, formAction, pending] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useActionState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$app$2f28$admin$292f$dashboard$2f$projects$2f$data$3a$50f40a__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$text$2f$javascript$3e$__["uploadProjectImage"], null);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
         action: formAction,
         className: "space-y-4 max-w-md",
@@ -289,7 +285,7 @@ function ImageUploadForm({ projectId }) {
                 value: projectId
             }, void 0, false, {
                 fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                lineNumber: 13,
+                lineNumber: 11,
                 columnNumber: 7
             }, this),
             state?.error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -300,7 +296,7 @@ function ImageUploadForm({ projectId }) {
                         children: "❌ Upload failed"
                     }, void 0, false, {
                         fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                        lineNumber: 17,
+                        lineNumber: 15,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -308,13 +304,13 @@ function ImageUploadForm({ projectId }) {
                         children: state.error
                     }, void 0, false, {
                         fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                        lineNumber: 18,
+                        lineNumber: 16,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                lineNumber: 16,
+                lineNumber: 14,
                 columnNumber: 9
             }, this),
             state?.success && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -324,12 +320,12 @@ function ImageUploadForm({ projectId }) {
                     children: "✅ Image uploaded successfully!"
                 }, void 0, false, {
                     fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                    lineNumber: 24,
+                    lineNumber: 22,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                lineNumber: 23,
+                lineNumber: 21,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -339,7 +335,7 @@ function ImageUploadForm({ projectId }) {
                         children: "Image"
                     }, void 0, false, {
                         fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                        lineNumber: 29,
+                        lineNumber: 27,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -350,13 +346,13 @@ function ImageUploadForm({ projectId }) {
                         className: "w-full p-2 border rounded-lg"
                     }, void 0, false, {
                         fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                        lineNumber: 30,
+                        lineNumber: 28,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                lineNumber: 28,
+                lineNumber: 26,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -366,7 +362,7 @@ function ImageUploadForm({ projectId }) {
                         children: "Caption"
                     }, void 0, false, {
                         fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                        lineNumber: 40,
+                        lineNumber: 38,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -374,13 +370,13 @@ function ImageUploadForm({ projectId }) {
                         className: "w-full p-3 border rounded-lg outline-none focus:ring-2 focus:ring-primary"
                     }, void 0, false, {
                         fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                        lineNumber: 41,
+                        lineNumber: 39,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                lineNumber: 39,
+                lineNumber: 37,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -390,13 +386,13 @@ function ImageUploadForm({ projectId }) {
                 children: pending ? "Uploading..." : "Upload Image"
             }, void 0, false, {
                 fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-                lineNumber: 47,
+                lineNumber: 45,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/(admin)/dashboard/projects/[id]/ImageUploadForm.tsx",
-        lineNumber: 12,
+        lineNumber: 10,
         columnNumber: 5
     }, this);
 }
