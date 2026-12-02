@@ -4,9 +4,7 @@ import { useActionState } from "react";
 import { uploadProjectImage } from "../actions";
 
 export function ImageUploadForm({ projectId }: { projectId: string }) {
-  const [state, formAction, pending] = useActionState(uploadProjectImage, { error: "", success: false });
-
-  console.log("🔍 Form state:", state);
+  const [state, formAction, pending] = useActionState(uploadProjectImage, null);
 
   return (
     <form action={formAction} className="space-y-4 max-w-md">

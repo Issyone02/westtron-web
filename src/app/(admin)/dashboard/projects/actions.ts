@@ -66,7 +66,9 @@ export async function deleteProject(id: string) {
   revalidatePath("/dashboard/projects");
 }
 
-export async function uploadProjectImage(prevState: any, formData: FormData) {
+type ActionResult = { error?: string; success?: boolean; url?: string };
+
+export async function uploadProjectImage(prevState: ActionResult | null, formData: FormData): Promise<ActionResult> {
   await requireAdmin();
   
   const projectId = formData.get("projectId") as string;
