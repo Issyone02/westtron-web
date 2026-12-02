@@ -1,0 +1,80 @@
+{
+  "node": {
+    "004d9b2e4bf473d5d320e5cdbe3cdd6366614d381e": {
+      "workers": {
+        "app/(admin)/dashboard/projects/page": {
+          "moduleId": "[project]/.next-internal/server/app/(admin)/dashboard/projects/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/(admin)/layout.tsx [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/app/(admin)/dashboard/projects/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "$$RSC_SERVER_ACTION_0",
+          "filename": "src/app/(admin)/layout.tsx"
+        }
+      },
+      "layer": {
+        "app/(admin)/dashboard/projects/page": "rsc"
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "src/app/(admin)/layout.tsx"
+    },
+    "40b480063a625b49cc35823ab883a304b8aba0d5e8": {
+      "workers": {
+        "app/(admin)/dashboard/projects/page": {
+          "moduleId": "[project]/.next-internal/server/app/(admin)/dashboard/projects/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/(admin)/layout.tsx [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/app/(admin)/dashboard/projects/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "deleteProject",
+          "filename": "src/app/(admin)/dashboard/projects/actions.ts"
+        }
+      },
+      "layer": {
+        "app/(admin)/dashboard/projects/page": "rsc"
+      },
+      "exportedName": "deleteProject",
+      "filename": "src/app/(admin)/dashboard/projects/actions.ts"
+    },
+    "6054145f8cd00a325c98d1fec36eb9fb78870fc549": {
+      "workers": {
+        "app/(admin)/dashboard/projects/page": {
+          "moduleId": "[project]/.next-internal/server/app/(admin)/dashboard/projects/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/(admin)/layout.tsx [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/app/(admin)/dashboard/projects/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "createProject",
+          "filename": "src/app/(admin)/dashboard/projects/actions.ts"
+        }
+      },
+      "layer": {
+        "app/(admin)/dashboard/projects/page": "rsc"
+      },
+      "exportedName": "createProject",
+      "filename": "src/app/(admin)/dashboard/projects/actions.ts"
+    },
+    "607e916ac3876334c68e7bd5334b39fb73fcdaa303": {
+      "workers": {
+        "app/(admin)/dashboard/projects/page": {
+          "moduleId": "[project]/.next-internal/server/app/(admin)/dashboard/projects/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/(admin)/layout.tsx [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/app/(admin)/dashboard/projects/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "uploadProjectImage",
+          "filename": "src/app/(admin)/dashboard/projects/actions.ts"
+        }
+      },
+      "layer": {
+        "app/(admin)/dashboard/projects/page": "rsc"
+      },
+      "exportedName": "uploadProjectImage",
+      "filename": "src/app/(admin)/dashboard/projects/actions.ts"
+    },
+    "70b0925c3c14cf6da3cc900b1e9295001d3c9719d9": {
+      "workers": {
+        "app/(admin)/dashboard/projects/page": {
+          "moduleId": "[project]/.next-internal/server/app/(admin)/dashboard/projects/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/(admin)/layout.tsx [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/src/app/(admin)/dashboard/projects/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "updateProject",
+          "filename": "src/app/(admin)/dashboard/projects/actions.ts"
+        }
+      },
+      "layer": {
+        "app/(admin)/dashboard/projects/page": "rsc"
+      },
+      "exportedName": "updateProject",
+      "filename": "src/app/(admin)/dashboard/projects/actions.ts"
+    }
+  },
+  "edge": {}
+}
