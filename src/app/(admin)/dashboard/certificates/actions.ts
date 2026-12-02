@@ -24,7 +24,15 @@ export async function createCertificate(prevState: any, formData: FormData) {
 
   const d = parsed.data;
   await prisma.certificate.create({
-    data: { name: d.name, issuer: d.issuer, permitNo: d.permitNo || null, validFrom: new Date(d.validFrom), validTo: new Date(d.validTo), fileUrl: d.fileUrl || null, verified: true },
+    data: { 
+      name: d.name, 
+      issuer: d.issuer, 
+      permitNo: d.permitNo || null, 
+      validFrom: new Date(d.validFrom), 
+      validTo: new Date(d.validTo), 
+      fileUrl: d.fileUrl || "", // Fixed: use empty string instead of null
+      verified: true 
+    },
   });
   revalidatePath("/dashboard/certificates");
   redirect("/dashboard/certificates");
@@ -40,7 +48,14 @@ export async function updateCertificate(id: string, prevState: any, formData: Fo
   const d = parsed.data;
   await prisma.certificate.update({
     where: { id },
-    data: { name: d.name, issuer: d.issuer, permitNo: d.permitNo || null, validFrom: new Date(d.validFrom), validTo: new Date(d.validTo), fileUrl: d.fileUrl || null },
+    data: { 
+      name: d.name, 
+      issuer: d.issuer, 
+      permitNo: d.permitNo || null, 
+      validFrom: new Date(d.validFrom), 
+      validTo: new Date(d.validTo), 
+      fileUrl: d.fileUrl || "" // Fixed: use empty string instead of null
+    },
   });
   revalidatePath("/dashboard/certificates");
   redirect("/dashboard/certificates");
