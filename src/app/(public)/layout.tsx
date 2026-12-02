@@ -1,7 +1,6 @@
 import { BottomNav } from "@/components/mobile/BottomNav";
 import Link from "next/link";
 import { Phone, Mail } from "lucide-react";
-import { motion } from "framer-motion";
 import { PageTransition, HoverLift } from "@/components/animations";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -10,13 +9,9 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <header className="sticky top-0 z-40 bg-white border-b shadow-sm">
         <div className="container mx-auto px-4 py-3 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2">
-            <motion.div
-              whileHover={{ rotate: 360 }}
-              transition={{ duration: 0.6 }}
-              className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold"
-            >
+            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold transition-transform hover:rotate-180 duration-500">
               W
-            </motion.div>
+            </div>
             <span className="font-heading font-bold text-lg text-primary hidden sm:block">WESTTRON</span>
           </Link>
 
@@ -58,7 +53,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <PageTransition>{children}</PageTransition>
       </main>
 
-      {/* Footer */}
       <footer className="bg-neutral-dark text-white py-8 pb-24 md:pb-8">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
