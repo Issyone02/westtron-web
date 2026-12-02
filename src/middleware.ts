@@ -1,25 +1,27 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
+// Edge-safe guard: only checks that a session COOKIE exists.
+// Real session validation happens in requireAdmin() on each admin page (Node runtime).
 export function middleware(request: NextRequest) {
-  // Protect Admin Routes
-  if (request.nextUrl.pathname.startsWith("/dashboard")) {
-    const sessionCookie = request.cookies.get("westtron.session_token");
-    
-    if (!sessionCookie) {
-      return NextResponse.redirect(new URL("/login", request.url));
-    }
+  const { pathname } = request.nextUrl;
+
+  const hasSessionCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.includes("session_token"));
+
+  // Protect admin routes
+  if (pathname.startsWith("/dashboard") && !hasSessionCookie) {
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  // Add Security Headers
-  const response = NextResponse.next();
-  response.headers.set("X-Frame-Options", "DENY");
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  
-  return response;
+  // Already logged in? Don't show the login page
+  if (pathname === "/login" && hasSessionCookie) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/((?!api|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/dashboard/:path*", "/login"],
 };
