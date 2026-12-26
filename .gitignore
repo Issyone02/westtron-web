@@ -1,19 +1,19 @@
-node_modules
-# Keep environment variables out of version control
+# Prisma generated client (never commit)
+src/generated/prisma/
+prisma/query_engine-*.node
+
+# Secrets & local scripts
+prisma/register-admin.ts
+prisma/seed.ts
+prisma/reset-password.ts
+
+# Environment & build
 .env
-
-/src/generated/prisma
-
-.next
 .env.local
+.env.vercel
+.next
+node_modules
 .agents
 .claude
 .windsurf
 .vercel
-.env*
-
-prisma/register-admin.ts
-prisma/reset-password.ts
-prisma/seed.ts
-.env.local
-.env.vercel
