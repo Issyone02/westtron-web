@@ -53,7 +53,6 @@ export async function deleteService(id: string) {
   await recordAudit({ ...(await auditCtx()), action: "SERVICE_DELETE", target: `Service id: ${id}` });
   revalidatePath("/dashboard/services");
 }
-}
 
 export async function toggleServicePublish(id: string) {
   const service = await prisma.service.findUnique({ where: { id } });
