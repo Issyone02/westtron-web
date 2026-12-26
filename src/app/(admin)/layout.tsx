@@ -2,27 +2,16 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, FileText, Settings, LogOut, Image as ImageIcon, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, FileText, Settings, LogOut, Image as ImageIcon, ShieldCheck, User } from "lucide-react";
 
-export default async function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  // 1. Verify Session Server-Side
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) redirect("/login");
 
-  // 2. Redirect if not logged in
-  if (!session) {
-    redirect("/login");
-  }
+  const { prisma } = await import("@/lib/prisma");
+  const user = await prisma.user.findUnique({ where: { email: session.user.email } });
+  const initial = (user?.name ?? session.user.name ?? "A").charAt(0).toUpperCase();
 
-  // 3. Check Role (Basic RBAC)
-  // Note: Better Auth stores user data. We assume 'role' exists or check email for now.
-  // For MVP, we allow any logged in user, but in production we check session.user.role
-  
   return (
     <div className="flex h-screen bg-gray-50">
       {/* Desktop Sidebar */}
@@ -48,17 +37,48 @@ export default async function AdminLayout({
           </Link>
         </nav>
         <div className="p-4 border-t">
-           <form action={async () => {
-             "use server";
-             await auth.api.signOut({ headers: await headers() });
-             redirect("/login");
-           }}>
-             <button type="submit" className="flex items-center gap-3 p-3 w-full rounded-lg hover:bg-red-50 text-red-600">
-               <LogOut size={20} /> Sign Out
-             </button>
-           </form>
+          <form action={async () => {
+            "use server";
+            await auth.api.signOut({ headers: await headers() });
+            redirect("/login");
+          }}>
+            <button type="submit" className="flex items-center gap-3 p-3 w-full rounded-lg hover:bg-red-50 text-red-600">
+              <LogOut size={20} /> Sign Out
+            </button>
+          </form>
         </div>
       </aside>
+
+      {/* Main Content Area */}
+      <main className="flex-1 overflow-y-auto pb-20 md:pb-8">
+        {/* Universal Blue Header */}
+        <div className="bg-gradient-to-r from-primary to-blue-800 px-4 md:px-8 py-6 text-white shadow-lg">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center text-xl font-bold backdrop-blur-sm">
+                {initial}
+              </div>
+              <div>
+                <h1 className="text-xl font-bold capitalize">{children ? "" : "Dashboard"}</h1>
+                <p className="text-blue-100 text-sm">Welcome back, {user?.name ?? "Admin"} · {session.user.email}</p>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Link href="/dashboard/audit" className="bg-white/15 hover:bg-white/25 px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors">
+                <ShieldCheck size={14} /> Audit Logs
+              </Link>
+              <Link href="/dashboard/gallery" className="bg-accent hover:bg-red-700 px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors">
+                <ImageIcon size={14} /> Upload Photo
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Page Content */}
+        <div className="p-4 md:p-8">
+          {children}
+        </div>
+      </main>
 
       {/* Mobile Bottom Nav */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-2 z-50 safe-area-pb">
@@ -70,19 +90,15 @@ export default async function AdminLayout({
             <FileText size={24} />
             <span className="text-xs">Projects</span>
          </Link>
-            <Link href="/dashboard/gallery" className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 text-gray-700">
-            <ImageIcon size={20} /> Gallery
+         <Link href="/dashboard/gallery" className="flex flex-col items-center p-2 text-gray-500">
+            <ImageIcon size={24} />
+            <span className="text-xs">Gallery</span>
          </Link>
          <Link href="/dashboard/services" className="flex flex-col items-center p-2 text-gray-500">
             <Settings size={24} />
             <span className="text-xs">Services</span>
          </Link>
       </nav>
-
-      {/* Main Content */}
-      <main className="flex-1 overflow-y-auto p-4 md:p-8 pb-20 md:pb-8">
-        {children}
-      </main>
     </div>
   );
 }

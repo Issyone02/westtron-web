@@ -90,29 +90,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-6">
-      {/* ===== Profile / Stat Header ===== */}
-      <div className="bg-gradient-to-r from-primary to-blue-800 rounded-2xl p-6 md:p-8 text-white shadow-lg">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center text-2xl font-bold backdrop-blur-sm">
-              {(adminUser?.name ?? "A").charAt(0).toUpperCase()}
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold">Dashboard</h1>
-              <p className="text-blue-100 text-sm">Welcome back, {adminUser?.name ?? "Admin"} · {adminUser?.email ?? ""}</p>
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <Link href="/dashboard/audit" className="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors">
-              <ShieldCheck size={16} /> Audit Logs
-            </Link>
-            <Link href="/dashboard/gallery" className="bg-accent hover:bg-red-700 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors">
-              <ImageIcon size={16} /> Upload Photo
-            </Link>
-          </div>
-        </div>
-      </div>
-
+      
       {/* ===== Stat Tiles ===== */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         <StatCard title="Total Projects" value={projectCount} color="blue" href="/dashboard/projects" icon={FolderOpen} />

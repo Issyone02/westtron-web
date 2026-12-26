@@ -11,3 +11,9 @@ node_modules
 .windsurf
 .vercel
 .env*
+
+prisma/register-admin.ts
+prisma/reset-password.ts
+prisma/seed.ts
+.env.local
+.env.vercel
