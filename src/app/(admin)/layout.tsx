@@ -1,3 +1,4 @@
+import { recordAudit, auditCtx } from "@/lib/audit";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -39,6 +40,19 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="p-4 border-t">
           <form action={async () => {
             "use server";
+            
+            // Capture audit context BEFORE destroying the session
+            try {
+              const ctx = await auditCtx();
+              await recordAudit({ 
+                ...ctx, 
+                action: "LOGOUT", 
+                target: `Logout: ${ctx.userEmail}` 
+              });
+            } catch (e) {
+              console.error("AUDIT LOGOUT FAILED:", e);
+            }
+
             await auth.api.signOut({ headers: await headers() });
             redirect("/login");
           }}>
