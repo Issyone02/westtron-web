@@ -40,6 +40,9 @@ export default async function AdminLayout({
           <Link href="/dashboard/services" className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 text-gray-700">
             <Settings size={20} /> Services
           </Link>
+          <Link href="/dashboard/gallery" className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 text-gray-700">
+            <ImageIcon size={20} /> Gallery
+          </Link>
         </nav>
         <div className="p-4 border-t">
            <form action={async () => {
