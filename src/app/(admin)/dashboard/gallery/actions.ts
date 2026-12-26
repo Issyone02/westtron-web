@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/session";
 import { uploadImage } from "@/lib/cloudinary";
-import { recordAudit } from "@/lib/audit";
+import { recordAudit, auditCtx } from "@/lib/audit";
 
 type ActionResult = { error?: string; success?: boolean };
 
@@ -27,8 +27,7 @@ export async function uploadGalleryImage(prevState: ActionResult | null, formDat
     await prisma.galleryImage.create({
       data: { url, title, description: description || null, category, projectId, published: true },
     });
-    const ctx = await requireAdmin();
-    await recordAudit({ ...ctx, action: "GALLERY_UPLOAD", target: `Gallery: ${title}`, details: { category, projectId } });
+    await recordAudit({ ...(await auditCtx()), action: "GALLERY_UPLOAD", target: `Gallery: ${title}`, details: { category, projectId } });
     revalidatePath("/dashboard/gallery");
     revalidatePath("/gallery");
     return { success: true };
@@ -38,18 +37,16 @@ export async function uploadGalleryImage(prevState: ActionResult | null, formDat
 }
 
 export async function deleteGalleryImage(id: string) {
-  const ctx = await requireAdmin();
   await prisma.galleryImage.delete({ where: { id } });
-  await recordAudit({ ...ctx, action: "GALLERY_DELETE", target: `Gallery id: ${id}` });
+  await recordAudit({ ...(await auditCtx()), action: "GALLERY_DELETE", target: `Gallery id: ${id}` });
   revalidatePath("/dashboard/gallery");
   revalidatePath("/gallery");
 }
 
 export async function toggleGalleryPublish(id: string) {
-  const ctx = await requireAdmin();
   const img = await prisma.galleryImage.findUnique({ where: { id } });
   if (!img) return;
   await prisma.galleryImage.update({ where: { id }, data: { published: !img.published } });
-  await recordAudit({ ...ctx, action: "GALLERY_TOGGLE", target: `Gallery: ${img.title}`, details: { id, published: !img.published } });
+  await recordAudit({ ...(await auditCtx()), action: "GALLERY_TOGGLE", target: `Gallery: ${img.title}`, details: { id, published: !img.published } });
   revalidatePath("/dashboard/gallery");
 }

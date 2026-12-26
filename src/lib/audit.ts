@@ -1,4 +1,17 @@
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/session";
+
+// Maps requireAdmin()'s shape ({ user:{id,email,role}, ip, ua }) into recordAudit()'s fields.
+export async function auditCtx() {
+  const ctx = await requireAdmin();
+  return {
+    userId: ctx.user.id,
+    userEmail: ctx.user.email,
+    userRole: ctx.user.role,
+    ipAddress: ctx.ip,
+    userAgent: ctx.ua,
+  };
+}
 
 export type AuditAction =
   | "LOGIN"

@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/session";
 import { uploadImage } from "@/lib/cloudinary";
-import { recordAudit } from "@/lib/audit";
+import { recordAudit, auditCtx } from "@/lib/audit";
 
 const ProjectSchema = z.object({
   title: z.string().min(3, "Title too short"),
@@ -36,8 +36,7 @@ export async function createProject(prevState: any, formData: FormData) {
       published: true,
     },
   });
-  const ctx = await requireAdmin();
-  await recordAudit({ ...ctx, action: "PROJECT_CREATE", target: `Project: ${d.title}`, details: { slug: d.slug, category: d.category, status: d.status } });
+  await recordAudit({ ...(await auditCtx()), action: "PROJECT_CREATE", target: `Project: ${d.title}`, details: { slug: d.slug, category: d.category, status: d.status } });
   revalidatePath("/dashboard/projects");
   redirect("/dashboard/projects");
 }
@@ -59,16 +58,14 @@ export async function updateProject(id: string, prevState: any, formData: FormDa
       completionDate: d.completionDate ? new Date(d.completionDate) : null,
     },
   });
-  const ctx = await requireAdmin();
-  await recordAudit({ ...ctx, action: "PROJECT_UPDATE", target: `Project: ${d.title}`, details: { id, slug: d.slug, status: d.status } });
+  await recordAudit({ ...(await auditCtx()), action: "PROJECT_UPDATE", target: `Project: ${d.title}`, details: { id, slug: d.slug, status: d.status } });
   revalidatePath("/dashboard/projects");
   redirect("/dashboard/projects");
 }
 
 export async function deleteProject(id: string) {
-  const ctx = await requireAdmin();
   await prisma.project.delete({ where: { id } });
-  await recordAudit({ ...ctx, action: "PROJECT_DELETE", target: `Project id: ${id}` });
+  await recordAudit({ ...(await auditCtx()), action: "PROJECT_DELETE", target: `Project id: ${id}` });
   revalidatePath("/dashboard/projects");
 }
 
@@ -98,8 +95,7 @@ export async function uploadProjectImage(prevState: ActionResult | null, formDat
     });
     
     console.log("✅ Image saved to database");
-    const ctx = await requireAdmin();
-    await recordAudit({ ...ctx, action: "GALLERY_UPLOAD", target: `Project image: ${caption || file.name}`, details: { projectId } });
+    await recordAudit({ ...(await auditCtx()), action: "GALLERY_UPLOAD", target: `Project image: ${caption || file.name}`, details: { projectId } });
     revalidatePath(`/dashboard/projects/${projectId}`);
     return { success: true, url };
   } catch (error: any) {
