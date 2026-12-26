@@ -181,13 +181,18 @@ model LegalPage {
 // ==================== AUDIT LOGGING ====================
 model AuditLog {
   id        String   @id @default(cuid())
-  userId    String?
-  user      User?    @relation(fields: [userId], references: [id])
-  action    String
-  entity    String?
-  entityId  String?
-  details   Json?
+  userId    String?                 // null for system/unauthenticated events
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userEmail String?
+  userRole  String?
+  action    String                  // LOGIN, PROJECT_CREATE, SERVICE_UPDATE, GALLERY_DELETE, ...
+  target    String?                 // what was affected, e.g. "Project: Chevron Platform"
+  details   String?  @db.Text       // JSON string of before/after or extra context
   ipAddress String?
-  timestamp DateTime @default(now())
-}
+  userAgent String?  @db.Text
+  createdAt DateTime @default(now())
 
+  @@index([createdAt])
+  @@index([userId])
+  @@index([action])
+}
