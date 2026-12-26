@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/session";
+import { recordAudit } from "@/lib/audit";
 
 const CertificateSchema = z.object({
   name: z.string().min(3, "Name too short"),
@@ -34,6 +35,8 @@ export async function createCertificate(prevState: any, formData: FormData) {
       verified: true 
     },
   });
+  const ctx = await requireAdmin();
+  await recordAudit({ ...ctx, action: "CERTIFICATE_CREATE", target: `Certificate: ${d.name}`, details: { permitNo: d.permitNo, validTo: d.validTo } });
   revalidatePath("/dashboard/certificates");
   redirect("/dashboard/certificates");
 }
@@ -57,12 +60,15 @@ export async function updateCertificate(id: string, prevState: any, formData: Fo
       fileUrl: d.fileUrl || "" // Fixed: use empty string instead of null
     },
   });
+  const ctx = await requireAdmin();
+  await recordAudit({ ...ctx, action: "CERTIFICATE_UPDATE", target: `Certificate: ${d.name}`, details: { id, permitNo: d.permitNo, validTo: d.validTo } });
   revalidatePath("/dashboard/certificates");
   redirect("/dashboard/certificates");
 }
 
 export async function deleteCertificate(id: string) {
-  await requireAdmin();
+  const ctx = await requireAdmin();
   await prisma.certificate.delete({ where: { id } });
+  await recordAudit({ ...ctx, action: "CERTIFICATE_DELETE", target: `Certificate id: ${id}` });
   revalidatePath("/dashboard/certificates");
 }

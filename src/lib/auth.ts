@@ -25,4 +25,25 @@ export const auth = betterAuth({
     "https://westtron-engineering.com.ng",
     "http://localhost:3000"
   ],
+  databaseHooks: {
+    session: {
+      create: {
+        after: async (session) => {
+          try {
+            const { recordAudit } = await import("@/lib/audit");
+            const user = await prisma.user.findUnique({ where: { id: session.userId } });
+            await recordAudit({
+              userId: session.userId,
+              userEmail: user?.email ?? null,
+              userRole: user?.role ?? null,
+              action: "LOGIN",
+              target: `Login: ${user?.email ?? session.userId}`,
+            });
+          } catch (e) {
+            console.error("AUDIT LOGIN HOOK FAILED:", e);
+          }
+        },
+      },
+    },
+  },
 });

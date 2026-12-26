@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/session";
+import { recordAudit } from "@/lib/audit";
 
 const ServiceSchema = z.object({
   title: z.string().min(3, "Title too short"),
@@ -25,6 +26,8 @@ export async function createService(prevState: any, formData: FormData) {
   await prisma.service.create({
     data: { title: d.title, slug: d.slug, description: d.description, icon: d.icon || null, sortOrder: d.sortOrder, published: true },
   });
+  const ctx = await requireAdmin();
+  await recordAudit({ ...ctx, action: "SERVICE_CREATE", target: `Service: ${d.title}`, details: { slug: d.slug, sortOrder: d.sortOrder } });
   revalidatePath("/dashboard/services");
   redirect("/dashboard/services");
 }
@@ -41,20 +44,24 @@ export async function updateService(id: string, prevState: any, formData: FormDa
     where: { id },
     data: { title: d.title, slug: d.slug, description: d.description, icon: d.icon || null, sortOrder: d.sortOrder },
   });
+  const ctx = await requireAdmin();
+  await recordAudit({ ...ctx, action: "SERVICE_UPDATE", target: `Service: ${d.title}`, details: { id, slug: d.slug } });
   revalidatePath("/dashboard/services");
   redirect("/dashboard/services");
 }
 
 export async function deleteService(id: string) {
-  await requireAdmin();
+  const ctx = await requireAdmin();
   await prisma.service.delete({ where: { id } });
+  await recordAudit({ ...ctx, action: "SERVICE_DELETE", target: `Service id: ${id}` });
   revalidatePath("/dashboard/services");
 }
 
 export async function toggleServicePublish(id: string) {
-  await requireAdmin();
+  const ctx = await requireAdmin();
   const service = await prisma.service.findUnique({ where: { id } });
   if (!service) return;
   await prisma.service.update({ where: { id }, data: { published: !service.published } });
+  await recordAudit({ ...ctx, action: "SERVICE_TOGGLE", target: `Service: ${service.title}`, details: { id, published: !service.published } });
   revalidatePath("/dashboard/services");
 }
