@@ -65,24 +65,24 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
       {/* Main Content Area */}
       <main className="flex-1 overflow-y-auto pb-20 md:pb-8">
-        {/* Universal Blue Header */}
-        <div className="bg-gradient-to-r from-primary to-blue-800 px-4 md:px-8 py-6 text-white shadow-lg">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center text-xl font-bold backdrop-blur-sm">
+        {/* Universal Blue Header - Mobile Responsive */}
+        <div className="bg-gradient-to-r from-primary to-blue-800 px-4 md:px-8 py-4 md:py-6 text-white shadow-lg">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/15 flex items-center justify-center text-lg md:text-xl font-bold backdrop-blur-sm flex-shrink-0">
                 {initial}
               </div>
-              <div>
-                <h1 className="text-xl font-bold capitalize">{children ? "" : "Dashboard"}</h1>
-                <p className="text-blue-100 text-sm">Welcome back, {user?.name ?? "Admin"} · {session.user.email}</p>
+              <div className="min-w-0 flex-1">
+                <h1 className="text-base md:text-xl font-bold truncate">{children ? "" : "Dashboard"}</h1>
+                <p className="text-blue-100 text-xs md:text-sm truncate">{user?.name ?? "Admin"} · {session.user.email}</p>
               </div>
             </div>
-            <div className="flex gap-2">
-              <Link href="/dashboard/audit" className="bg-white/15 hover:bg-white/25 px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors">
-                <ShieldCheck size={14} /> Audit Logs
+            <div className="flex gap-2 flex-shrink-0">
+              <Link href="/dashboard/audit" className="bg-white/15 hover:bg-white/25 px-2 md:px-3 py-1.5 md:py-2 rounded-lg text-[10px] md:text-xs font-medium flex items-center gap-1 transition-colors whitespace-nowrap">
+                <ShieldCheck size={12} className="md:size-14" /> <span className="hidden xs:inline">Audit</span> Logs
               </Link>
-              <Link href="/dashboard/gallery" className="bg-accent hover:bg-red-700 px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors">
-                <ImageIcon size={14} /> Upload Photo
+              <Link href="/dashboard/gallery" className="bg-accent hover:bg-red-700 px-2 md:px-3 py-1.5 md:py-2 rounded-lg text-[10px] md:text-xs font-medium flex items-center gap-1 transition-colors whitespace-nowrap">
+                <ImageIcon size={12} className="md:size-14" /> <span className="hidden xs:inline">Upload</span> Photo
               </Link>
             </div>
           </div>
