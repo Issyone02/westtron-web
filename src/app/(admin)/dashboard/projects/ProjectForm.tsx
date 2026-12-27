@@ -22,14 +22,14 @@ export function ProjectForm({ initial }: { initial?: ProjectData }) {
   const [state, formAction, pending] = useActionState(action, { error: "" });
 
   return (
-    <form action={formAction} className="space-y-4 max-w-2xl">
+    <form action={formAction} className="space-y-4 w-full max-w-2xl overflow-hidden">
       {state?.error && (
-        <p className="bg-red-50 text-red-700 text-sm p-3 rounded-lg">{state.error}</p>
+        <p className="bg-red-50 text-red-700 text-sm p-3 rounded-lg break-words">{state.error}</p>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
         <Field label="Title *" name="title" defaultValue={initial?.title} />
-        <Field label="Slug * (url)" name="slug" defaultValue={initial?.slug} />
+        <Field label="Slug * (url)" name="slug" defaultValue={initial?.slug} className="font-mono text-sm break-all" />
         <Field label="Category *" name="category" defaultValue={initial?.category} />
         <Field label="Client" name="client" defaultValue={initial?.client} />
         <Field label="Location" name="location" defaultValue={initial?.location} />
@@ -39,7 +39,7 @@ export function ProjectForm({ initial }: { initial?: ProjectData }) {
             type="date"
             name="completionDate"
             defaultValue={initial?.completionDate}
-            className="w-full p-3 border rounded-lg outline-none focus:ring-2 focus:ring-primary"
+            className="w-full p-3 border rounded-lg outline-none focus:ring-2 focus:ring-primary min-w-0"
           />
         </div>
       </div>
@@ -77,14 +77,14 @@ export function ProjectForm({ initial }: { initial?: ProjectData }) {
   );
 }
 
-function Field({ label, name, defaultValue }: { label: string; name: string; defaultValue?: string }) {
+function Field({ label, name, defaultValue, className = "" }: { label: string; name: string; defaultValue?: string; className?: string }) {
   return (
-    <div>
-      <label className="block text-sm font-medium mb-1">{label}</label>
+    <div className="min-w-0">
+      <label className="block text-sm font-medium mb-1 truncate">{label}</label>
       <input
         name={name}
         defaultValue={defaultValue}
-        className="w-full p-3 border rounded-lg outline-none focus:ring-2 focus:ring-primary"
+        className={`w-full p-3 border rounded-lg outline-none focus:ring-2 focus:ring-primary min-w-0 ${className}`}
       />
     </div>
   );
